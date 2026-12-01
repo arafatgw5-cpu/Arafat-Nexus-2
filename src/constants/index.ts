@@ -43,7 +43,7 @@ export const profileData: ProfileData = {
   email: "arafatgw5@gmail.com",
   location: "Bangladesh",
   summary:
-    "Full-Stack Web Developer building clean, responsive, and scalable web applications with React, Next.js, TypeScript, Node.js, NestJS, Express.js, MongoDB, and PostgreSQL. Experienced with REST APIs, authentication, role-based access, and modern web application development.",
+    "Full-Stack Web Developer building clean, responsive, and scalable web applications with React, Next.js, TypeScript, Node.js, NestJS, Express.js, Python, FastAPI, MongoDB, and PostgreSQL. Head of Website & App Development at JONAKK, experienced with ERP systems, REST APIs, authentication, and role-based access.",
   githubUrl: "https://github.com/arafatgw5-cpu",
   linkedinUrl: "https://www.linkedin.com/in/easin-arafat-gw5",
   portfolioUrl: "https://arafat-nexus-2.vercel.app",
@@ -73,6 +73,9 @@ export const skillGroups: SkillGroup[] = [
       "Node.js",
       "Express.js",
       "NestJS",
+      "Python",
+      "FastAPI",
+      "Django",
       "MongoDB",
       "PostgreSQL",
       "REST API",
@@ -105,10 +108,52 @@ export const NavbarData: NavItem[] = [
 ];
 
 export const statsData: StatItem[] = [
-  { num: 1, text: "Years Full-Stack Experience" },
-  { num: 10, text: "Projects Completed" },
-  { num: 25, text: "Technologies & Tools" },
+  { num: 1, text: "Year Full-Stack Experience" },
+  { num: 13, text: "Projects Completed" },
+  { num: 29, text: "Technologies & Tools" },
   { num: 50, text: "Problem Solving Practice" },
+];
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+}
+
+export const experienceData: ExperienceItem[] = [
+  {
+    role: "Head of Website & App Development",
+    company: "JONAKK",
+    period: "Present",
+    location: "Bangladesh",
+    summary:
+      "Lead website and app development for a strategy-driven design agency — owning the public platform, the admin dashboard, and the Python AI chatbot end to end.",
+    highlights: [
+      "Built per-member dashboard permissions so the Super Admin controls exactly what each team member sees and can delete",
+      "Delivered department workspaces, orders, scopes, and approval workflows in the admin",
+      "Built a local Python AI chatbot with knowledge-base retrieval for client questions",
+      "Shipped responsive homepage showcases, reviews, and a working contact system",
+    ],
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "REST API"],
+  },
+  {
+    role: "Software Engineering Intern",
+    company: "NeuroSoftic",
+    period: "3-Month Internship · Completed",
+    location: "Bangladesh",
+    summary:
+      "Completed a 3-month software engineering internship, building full-stack ERP and e-commerce features with a production team.",
+    highlights: [
+      "Built multi-business ERP and e-commerce dashboard features (products, inventory, orders, stock)",
+      "Worked with NestJS + PostgreSQL REST APIs and role-based access",
+      "Delivered production UI with Next.js, React, and TypeScript",
+    ],
+    stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL"],
+  },
 ];
 
 export const servicesData: ServiceItem[] = [

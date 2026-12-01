@@ -15,6 +15,7 @@ import {
   Globe,
   Layers,
   Layout,
+  Lock,
   Lightbulb,
   Rocket,
   Server,
@@ -133,6 +134,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       <span>Source Code</span>
                     </div>
                   </Link>
+                )}
+
+                {project.backendGithubUrl && (
+                  <Link
+                    href={project.backendGithubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative"
+                  >
+                    <div className="flex items-center justify-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-8 py-3.5 font-semibold text-[var(--color-text)] transition-all hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]">
+                      <Server className="h-4 w-4" />
+                      <span>Backend Code</span>
+                    </div>
+                  </Link>
+                )}
+
+                {project.codePrivate && (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-3.5 font-semibold text-[var(--color-muted)]">
+                    <Lock className="h-4 w-4" />
+                    Private codebase
+                  </span>
                 )}
               </div>
             </div>

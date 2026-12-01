@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { profileData, skillGroups } from "@/constants";
+import { experienceData, profileData, skillGroups } from "@/constants";
+import { featuredProjects } from "@/lib/projects";
 
 interface ResumeProject {
   name: string;
@@ -12,50 +13,24 @@ interface ResumeProject {
   slug: string;
   live?: string;
   github?: string;
+  backendGithub?: string;
+  codePrivate?: boolean;
   bullets: string[];
   stack: string;
 }
 
-const resumeProjects: ResumeProject[] = [
-  {
-    name: "Leaves Shoes Dashboard",
-    subtitle: "Full-Stack ERP & E-commerce",
-    slug: "leaves-shoes-dashboard",
-    bullets: [
-      "Built a real-world multi-business ERP and e-commerce management dashboard.",
-      "Developed product, purchasing, inventory, supplier, order, pricing, stock, authentication, and role-based management features.",
-      "Built the frontend with Next.js and the backend with NestJS, PostgreSQL, and REST APIs.",
-    ],
-    stack:
-      "Next.js · React · TypeScript · NestJS · PostgreSQL · REST API · Tailwind CSS",
-  },
-  {
-    name: "Ticket Bari",
-    subtitle: "Full-Stack Ticket Booking Platform",
-    slug: "ticket-bari",
-    live: "https://a-fff.vercel.app",
-    github: "https://github.com/arafatgw5-cpu/Ticket-Booking-Platform-FFF",
-    bullets: [
-      "Built a full-stack ticket booking platform with authentication, booking workflows, search, and payments.",
-      "Developed responsive frontend and backend REST APIs.",
-    ],
-    stack:
-      "Next.js · React · TypeScript · Express.js · MongoDB · JWT · Stripe · TanStack Query",
-  },
-  {
-    name: "Orrderlo",
-    subtitle: "Restaurant Management Platform",
-    slug: "orrderlo",
-    live: "https://task-989.vercel.app",
-    github: "https://github.com/arafatgw5-cpu/Orrderlo-FFF",
-    bullets: [
-      "Developed a restaurant management platform with customer, waiter, and manager workflows.",
-      "Built ordering, reservation, review, dashboard, and REST API functionality.",
-    ],
-    stack:
-      "Next.js · React · TypeScript · Express.js · MongoDB · JWT · Tailwind CSS",
-  },
-];
+/** Derived from the canonical project data — no duplicate list to drift. */
+const resumeProjects: ResumeProject[] = featuredProjects.map((project) => ({
+  name: project.title,
+  subtitle: project.subtitle,
+  slug: project.slug,
+  live: project.liveUrl,
+  github: project.githubUrl,
+  backendGithub: project.backendGithubUrl,
+  codePrivate: project.codePrivate,
+  bullets: [project.description, ...project.features.slice(0, 2)],
+  stack: project.stack.join(" · "),
+}));
 
 interface ContactInfoEntry {
   label: string;
@@ -370,7 +345,57 @@ export default function EasinArafatCV() {
 
       <div className="relative grid grid-cols-[1fr_270px] max-sm:grid-cols-1">
         <main className="border-r border-[var(--color-border)] px-8 py-8 max-md:px-6 max-sm:border-b max-sm:border-r-0 max-sm:px-5">
-          <SectionHead num="01" title="Projects" />
+          <SectionHead num="01" title="Experience" />
+
+          <Stagger className="mb-9 space-y-4" gap={0.1}>
+            {experienceData.map((item) => (
+              <StaggerItem key={`${item.company}-${item.role}`}>
+                <motion.article
+                  whileHover={prefersReduced ? {} : { y: -4 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  className="group relative overflow-hidden rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-5 shadow-[0_1px_0_rgba(255,255,255,0.03)] transition-shadow duration-300 hover:shadow-[0_20px_50px_-30px_rgba(0,0,0,0.7)] max-[420px]:p-4"
+                  style={{ willChange: "transform" }}
+                >
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 bg-[var(--color-primary)] transition-transform duration-500 group-hover:scale-y-100"
+                  />
+                  <div className="mb-2.5 flex items-start justify-between gap-3 max-[420px]:flex-col">
+                    <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--color-text)]">
+                      {item.role}
+                    </h3>
+                    <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 font-mono text-[7.5px] uppercase tracking-[0.12em] text-[var(--color-primary)]">
+                      {item.period}
+                    </span>
+                  </div>
+                  <p className="mb-3 font-mono text-[8px] tracking-[0.06em] text-[var(--color-muted)]">
+                    {item.company} · {item.location}
+                  </p>
+                  <p className="mb-3 text-[11px] font-light leading-[1.7] text-[var(--color-text-sec)]">
+                    {item.summary}
+                  </p>
+                  <div className="mb-3 space-y-0.5">
+                    {item.highlights.map((highlight) => (
+                      <p
+                        key={highlight}
+                        className="relative py-[3px] pl-4 text-[10.5px] leading-relaxed text-[var(--color-text-sec)] before:absolute before:left-0 before:text-[9px] before:text-[var(--color-primary)] before:transition-transform before:duration-300 before:content-['→'] group-hover:before:translate-x-0.5"
+                      >
+                        {highlight}
+                      </p>
+                    ))}
+                  </div>
+                  <p className="font-mono text-[8px] tracking-[0.05em] text-[var(--color-muted)]">
+                    Tech:{" "}
+                    <span className="text-[var(--color-text-sec)]">
+                      {item.stack.join(" · ")}
+                    </span>
+                  </p>
+                </motion.article>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <SectionHead num="02" title="Projects" />
 
           <Stagger className="space-y-4" gap={0.1}>
             {resumeProjects.map((p) => (
@@ -444,6 +469,23 @@ export default function EasinArafatCV() {
                       </a>
                     )}
 
+                    {p.backendGithub && (
+                      <a
+                        href={p.backendGithub}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-sec)] no-underline transition-all duration-300 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                      >
+                        Backend ↗
+                      </a>
+                    )}
+
+                    {p.codePrivate && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-4 py-2 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                        Private codebase
+                      </span>
+                    )}
+
                     <Link
                       href={`/projects/${p.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-4 py-2 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-sec)] no-underline transition-all duration-300 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
@@ -457,7 +499,7 @@ export default function EasinArafatCV() {
           </Stagger>
 
           <div className="mt-9">
-            <SectionHead num="02" title="Summary & Capabilities" />
+            <SectionHead num="03" title="Summary & Capabilities" />
           </div>
 
           <Stagger className="space-y-4" gap={0.12}>
@@ -466,14 +508,16 @@ export default function EasinArafatCV() {
                 Full-Stack Web Developer
               </h3>
               <p className="mb-2 font-mono text-[8px] tracking-[0.06em] text-[var(--color-muted)]">
-                ERP &amp; E-Commerce · Booking · Restaurant SaaS
+                Agency Platforms · ERP &amp; E-Commerce · Booking · Restaurant SaaS
               </p>
               <p className="text-[11px] font-light leading-[1.7] text-[var(--color-text-sec)]">
-                Experienced building multi-business ERP dashboards, ticket
-                booking workflows, and multi-role restaurant platforms using
-                Next.js, React, TypeScript, NestJS, Express.js, PostgreSQL, and
-                MongoDB with REST APIs, Better Auth, JWT, and role-based access
-                control.
+                Head of Website &amp; App Development at JONAKK and a
+                completed NeuroSoftic software engineering intern. Experienced
+                building agency platforms, multi-business ERP dashboards,
+                ticket booking workflows, and multi-role restaurant platforms
+                using Next.js, React, TypeScript, NestJS, Express.js, Python,
+                FastAPI, PostgreSQL, and MongoDB with REST APIs, Better Auth,
+                JWT, and role-based access control.
               </p>
             </StaggerItem>
 
@@ -489,7 +533,7 @@ export default function EasinArafatCV() {
         </main>
 
         <aside className="px-6 py-8 max-sm:px-5">
-          <SectionHead num="03" title="Skills" />
+          <SectionHead num="04" title="Skills" />
 
           <Stagger className="space-y-5" gap={0.06}>
             {skillGroups.map((g) => (
@@ -522,7 +566,7 @@ export default function EasinArafatCV() {
           </Stagger>
 
           <div className="mt-8">
-            <SectionHead num="04" title="Education" />
+            <SectionHead num="05" title="Education" />
           </div>
 
           <Stagger className="space-y-4" gap={0.1}>
@@ -541,7 +585,7 @@ export default function EasinArafatCV() {
           </Stagger>
 
           <div className="mt-8">
-            <SectionHead num="05" title="Languages" />
+            <SectionHead num="06" title="Languages" />
           </div>
 
           <Stagger
@@ -568,7 +612,7 @@ export default function EasinArafatCV() {
           </Stagger>
 
           <div className="mt-8">
-            <SectionHead num="06" title="Focus Areas" />
+            <SectionHead num="07" title="Focus Areas" />
           </div>
 
           <Reveal>
@@ -585,7 +629,7 @@ export default function EasinArafatCV() {
           {profileData.name} · {profileData.role}
         </span>
         <span className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-[var(--color-muted)]">
-          React · Next.js · TypeScript · NestJS · PostgreSQL · MongoDB
+          React · Next.js · TypeScript · NestJS · FastAPI · PostgreSQL · MongoDB
         </span>
       </div>
     </div>

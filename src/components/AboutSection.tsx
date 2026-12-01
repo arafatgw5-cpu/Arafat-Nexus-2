@@ -29,7 +29,7 @@ const aboutData: AboutItem[] = [
     icon: GraduationCap,
     title: "My Experience",
     description:
-      "From multi-business ERP and e-commerce dashboards to ticket booking and restaurant management platforms, I design practical solutions covering inventory, orders, payments, and role workflows.",
+      "Head of Website & App Development at JONAKK and a completed NeuroSoftic software engineering intern — from agency platforms and admin dashboards to multi-business ERP, ticket booking, and restaurant systems covering inventory, orders, payments, and role workflows.",
   },
   {
     icon: MapPin,

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const IconHome = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
     <path
       d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3V10.5Z"
       stroke="currentColor"
@@ -16,7 +16,7 @@ const IconHome = () => (
 );
 
 const IconServices = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
     <path
       d="M8 8h8M8 12h8M8 16h5"
       stroke="currentColor"
@@ -36,7 +36,7 @@ const IconServices = () => (
 );
 
 const IconProjects = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
     <path
       d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"
       stroke="currentColor"
@@ -57,7 +57,7 @@ const IconProjects = () => (
 );
 
 const IconResume = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
     <path
       d="M7 3h7l4 4v14H7V3Z"
       stroke="currentColor"
@@ -73,6 +73,27 @@ const IconResume = () => (
   </svg>
 );
 
+const IconContact = () => (
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+    <rect
+      x="3"
+      y="5"
+      width="18"
+      height="14"
+      rx="2"
+      stroke="currentColor"
+      strokeWidth="2"
+    />
+    <path
+      d="m3 7 9 6 9-6"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 interface MobileNavItem {
   title: string;
   link: string;
@@ -84,14 +105,15 @@ const mobileNavData: MobileNavItem[] = [
   { title: "Services", link: "/services", icon: <IconServices /> },
   { title: "Projects", link: "/projects", icon: <IconProjects /> },
   { title: "Resume", link: "/resume", icon: <IconResume /> },
+  { title: "Contact", link: "/contact", icon: <IconContact /> },
 ];
 
 const MobileBottomNav = () => {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-50 w-[82%] max-w-[260px] -translate-x-1/2 md:hidden">
-      <div className="flex h-[38px] items-center justify-between rounded-full bg-[#d9d9d9] px-[6px] shadow-2xl backdrop-blur-md">
+    <div className="fixed bottom-4 left-1/2 z-50 w-[92%] max-w-[340px] -translate-x-1/2 md:hidden">
+      <div className="flex h-[52px] items-center justify-between rounded-full bg-[#d9d9d9] px-[6px] shadow-2xl backdrop-blur-md">
         {mobileNavData.map((item) => {
           const isActive = pathname === item.link;
 
@@ -100,7 +122,7 @@ const MobileBottomNav = () => {
               key={item.title}
               href={item.link}
               aria-label={item.title}
-              className={`flex h-[28px] w-[28px] items-center justify-center rounded-full transition-all duration-300 ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 ${
                 isActive
                   ? "bg-black text-white"
                   : "text-[#555] hover:bg-black hover:text-white"

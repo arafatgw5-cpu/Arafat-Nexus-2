@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { profileData } from "@/constants";
 import { useTypewriter } from "@/hooks/user-type-writer";
 
 const HomeDescription = () => {
   const [hasLoaded, setHasLoaded] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const description = profileData.summary;
   const { displayedText, isComplete } = useTypewriter(description, 25);
 
@@ -22,7 +23,7 @@ const HomeDescription = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" }}
     >
-      {hasLoaded ? (
+      {hasLoaded && !prefersReducedMotion ? (
         <>
           {displayedText.split("").map((char, index) => (
             <motion.span
