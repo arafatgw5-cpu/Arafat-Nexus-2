@@ -16,6 +16,7 @@ import ProjectSlider from "./projects/page";
 import AnimatedSection from "@/components/AnimatedSection";
 import AboutSection from "@/components/AboutSection";
 import EducationSection from "@/components/Educationsection";
+import ExperienceSection from "@/components/ExperienceSection";
 
 const containerVariants = {
   hidden: {},
@@ -47,18 +48,18 @@ export default function Home() {
           className="flex flex-col items-center md:items-start gap-5 md:gap-7 text-center md:text-start"
         >
           <motion.div variants={itemVariants}>
-            <h3
+            <p
               style={{ color: "var(--color-text-sec)" }}
               className="font-semibold tracking-wider mb-1 uppercase text-sm"
             >
               {profileData.role}
-            </h3>
-            <h2
+            </p>
+            <p
               style={{ color: "var(--color-text)" }}
               className="text-3xl md:text-5xl mb-2"
             >
               Hello I&apos;m
-            </h2>
+            </p>
             <motion.h1
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -116,6 +117,9 @@ export default function Home() {
 
       <AnimatedSection>
         <AboutSection />
+      </AnimatedSection>
+      <AnimatedSection>
+        <ExperienceSection />
       </AnimatedSection>
       <AnimatedSection>
         <EducationSection />

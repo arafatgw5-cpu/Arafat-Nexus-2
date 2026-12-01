@@ -10,6 +10,8 @@ import {
   ChevronRight,
   Github,
   Layers,
+  Lock,
+  Server,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -32,7 +34,74 @@ import {
 } from "@/components/ui/carousel";
 
 import Container from "@/components/Container";
-import { projects } from "@/lib/projects";
+import { featuredProjects, moreProjects, type Project } from "@/lib/projects";
+
+function CodeButtons({ project }: { project: Project }) {
+  return (
+    <>
+      {project.githubUrl && (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View GitHub repository: ${project.title}`}
+              >
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="group h-11 w-11 rounded-full border-[var(--color-primary)]/20 bg-[var(--color-primary)]/5 text-[var(--color-text)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 hover:text-[var(--color-primary)] hover:shadow-lg hover:shadow-[var(--color-primary)]/20"
+                >
+                  <Github className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                  <span className="sr-only">View GitHub Repository</span>
+                </Button>
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>View GitHub Repository</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      )}
+
+      {project.backendGithubUrl && (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                href={project.backendGithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View backend GitHub repository: ${project.title}`}
+              >
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="group h-11 w-11 rounded-full border-[var(--color-primary)]/20 bg-[var(--color-primary)]/5 text-[var(--color-text)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 hover:text-[var(--color-primary)] hover:shadow-lg hover:shadow-[var(--color-primary)]/20"
+                >
+                  <Server className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                  <span className="sr-only">View Backend Repository</span>
+                </Button>
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>View Backend Repository</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      )}
+
+      {project.codePrivate && (
+        <span className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)]/60 px-3.5 text-xs font-medium text-[var(--color-muted)]">
+          <Lock className="h-3.5 w-3.5" />
+          Private codebase
+        </span>
+      )}
+    </>
+  );
+}
 
 export default function ProjectSlider() {
   const [api, setApi] = React.useState<CarouselApi>();
@@ -115,9 +184,10 @@ export default function ProjectSlider() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--color-muted)] md:text-base">
-              Real-world full-stack applications across ERP &amp; e-commerce,
-              ticket booking, and restaurant management built with Next.js,
-              TypeScript, NestJS, Express.js, PostgreSQL, and MongoDB.
+              Real-world full-stack applications across agency platforms, ERP
+              &amp; e-commerce, booking, and restaurant systems — built with
+              Next.js, TypeScript, NestJS, FastAPI, Express.js, PostgreSQL,
+              and MongoDB.
             </p>
           </motion.div>
 
@@ -127,7 +197,7 @@ export default function ProjectSlider() {
             className="w-full"
           >
             <CarouselContent>
-              {projects.map((project, index) => (
+              {featuredProjects.map((project, index) => (
                 <CarouselItem key={project.id}>
                   <Card className="overflow-hidden rounded-[24px] border border-[var(--color-primary)]/15 bg-[var(--color-surface)]/80 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl">
                     <CardContent className="p-5 md:p-8 lg:p-10">
@@ -199,34 +269,7 @@ export default function ProjectSlider() {
                                   </TooltipProvider>
                                 )}
 
-                                {project.githubUrl && (
-                                  <TooltipProvider>
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <Link
-                                          href={project.githubUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          aria-label={`View GitHub repository: ${project.title}`}
-                                        >
-                                          <Button
-                                            variant="outline"
-                                            size="icon"
-                                            className="group h-11 w-11 rounded-full border-[var(--color-primary)]/20 bg-[var(--color-primary)]/5 text-[var(--color-text)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 hover:text-[var(--color-primary)] hover:shadow-lg hover:shadow-[var(--color-primary)]/20"
-                                          >
-                                            <Github className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
-                                            <span className="sr-only">
-                                              View GitHub Repository
-                                            </span>
-                                          </Button>
-                                        </Link>
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                        <p>View GitHub Repository</p>
-                                      </TooltipContent>
-                                    </Tooltip>
-                                  </TooltipProvider>
-                                )}
+                                <CodeButtons project={project} />
                               </div>
 
                               <Link
@@ -354,7 +397,7 @@ export default function ProjectSlider() {
               <ChevronLeft className="h-5 w-5" />
             </Button>
             <div className="flex items-center gap-2">
-              {projects.map((project, index) => (
+              {featuredProjects.map((project, index) => (
                 <button
                   key={project.id}
                   onClick={() => api?.scrollTo(index)}
@@ -377,6 +420,130 @@ export default function ProjectSlider() {
             >
               <ChevronRight className="h-5 w-5" />
             </Button>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-20 text-center md:mt-24"
+          >
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-text)]/5 px-4 py-2 text-sm font-medium text-[var(--color-primary)] backdrop-blur-md">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-primary)]" />
+              More Work
+            </p>
+            <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-4xl">
+              More{" "}
+              <span className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary)]/60 bg-clip-text text-transparent">
+                Projects
+              </span>
+            </h3>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--color-muted)] md:text-base">
+              AI tools, SaaS experiments, learning platforms, and production
+              UIs — each with a live demo or open-source code.
+            </p>
+          </motion.div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {moreProjects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                initial={
+                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.55,
+                  delay: (index % 3) * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? {} : { y: -4 }}
+                className="group flex flex-col overflow-hidden rounded-[20px] border border-[var(--color-primary)]/15 bg-[var(--color-surface)]/80 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-shadow duration-300 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)]"
+              >
+                <Link href={`/projects/${project.slug}`} className="block">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-bg)]">
+                    {project.image ? (
+                      <>
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} — ${project.category} project preview`}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/60 via-transparent to-transparent" />
+                      </>
+                    ) : (
+                      <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[var(--color-surface)] via-[var(--color-bg)] to-[var(--color-primary)]/15 p-5">
+                        <span className="inline-flex h-10 w-10 items-center justify-center self-end rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                          <Layers className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-primary)]">
+                            {project.info.platform}
+                          </p>
+                          <p className="mt-1 text-lg font-bold text-[var(--color-text)]">
+                            {project.title}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    <span className="absolute left-3 top-3 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)]/60 px-3 py-1 text-[11px] font-medium text-[var(--color-text)] backdrop-blur-md">
+                      {project.category}
+                    </span>
+                  </div>
+                </Link>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[var(--color-primary)]">
+                    {project.subtitle}
+                  </p>
+                  <h4 className="mb-2 text-lg font-bold tracking-tight text-[var(--color-text)]">
+                    {project.title}
+                  </h4>
+                  <p className="mb-4 line-clamp-3 text-sm leading-6 text-[var(--color-muted)]">
+                    {project.description}
+                  </p>
+
+                  <ul className="mb-5 flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 4).map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-[var(--color-primary)]/20 bg-[var(--color-primary)]/10 px-2.5 py-0.5 text-[11px] text-[var(--color-primary)]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap items-center gap-2.5">
+                    {project.liveUrl && (
+                      <Link
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View live project: ${project.title}`}
+                        className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/10 px-4 text-xs font-semibold text-[var(--color-primary)] transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-white"
+                      >
+                        Live
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                    <CodeButtons project={project} />
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="group/link ml-auto inline-flex h-11 items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-primary)]"
+                    >
+                      Details
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </Container>

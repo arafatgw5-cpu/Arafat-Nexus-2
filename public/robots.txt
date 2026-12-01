@@ -4,7 +4,7 @@ Allow: /
 Disallow: /private/*
 
 # Host
-Host: https://portfoliofive.reactbd.com
+Host: https://arafat-nexus-2.vercel.app
 
 # Sitemaps
-Sitemap: https://portfoliofive.reactbd.com/sitemap.xml
+Sitemap: https://arafat-nexus-2.vercel.app/sitemap.xml

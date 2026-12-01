@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://arafat-nexus-2.vercel.app"),
   title: "Easin Arafat | Full-Stack Web Developer",
   description:
-    "Portfolio of Easin Arafat, a Full-Stack Web Developer from Bangladesh building clean, responsive, and scalable web applications with React, Next.js, TypeScript, Node.js, NestJS, Express.js, MongoDB, and PostgreSQL.",
+    "Portfolio of Easin Arafat, a Full-Stack Web Developer from Bangladesh building clean, responsive, and scalable web applications with React, Next.js, TypeScript, Node.js, NestJS, Express.js, Python, FastAPI, MongoDB, and PostgreSQL.",
   keywords:
     "Easin Arafat, Full-Stack Web Developer, React, Next.js, TypeScript, Node.js, NestJS, Express.js, MongoDB, PostgreSQL, Tailwind CSS, Bangladesh",
   authors: [{ name: "Easin Arafat" }],
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" href="/hero.png" />
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
